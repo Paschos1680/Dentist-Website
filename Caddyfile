@@ -1,0 +1,7 @@
+# Run Caddy on the host alongside Docker Compose. DNS must point to that host.
+odo.gr, www.odo.gr {
+    @www host www.odo.gr
+    redir @www https://odo.gr{uri} permanent
+    reverse_proxy 127.0.0.1:5000
+    encode zstd gzip
+}
