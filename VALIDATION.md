@@ -8,5 +8,6 @@
 - Callback success and SMTP failure states passed using mocked transport. Failed requests retain user input and allow retry.
 - Navigation and form submission passed with JavaScript disabled.
 - Desktop and mobile homepage screenshots were visually inspected.
+- Standalone `preview.html` passed a Chromium `file://` test with network disabled: all embedded assets, five pages, FAQ, contact anchors, mobile navigation and reload worked. No HTTP requests were made.
 
 Not exercised: Docker image build, live DNS/HTTPS provisioning, or real SMTP inbox delivery. These require the target deployment environment / credentials. The local screenshots and test artifacts are excluded from the source ZIP.

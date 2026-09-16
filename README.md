@@ -2,6 +2,16 @@
 
 A complete Greek-language website for the actual practice at odo.gr. Flask serves real pages; Waitress runs the production server. CSS, JavaScript, photographs and fonts are local assets. No Node.js, CDN, database or frontend build is required.
 
+## Open the preview without installing anything
+
+Download `preview.html` and double-click it to open it in Chrome, Edge, Firefox or Safari. You can send that single file to someone on another computer. It includes all five pages, styling, JavaScript, images and fonts, and needs no server or internet connection to display. On GitHub, open the file and select **Download raw file**; GitHub's code view does not render the website.
+
+Navigation, FAQ and responsive layout work in the preview. Phone, email and Google Maps links open the corresponding external apps/services. Appointment requests use direct phone/email links; the server-backed form requires the full project and SMTP configuration. This preview does not publish the site or create a public web address.
+
+After changing the website, regenerate the preview with `.venv\Scripts\python.exe build_preview.py` (Windows) or `.venv/bin/python build_preview.py` (macOS/Linux).
+
+With the browser test dependencies installed, run `.venv\Scripts\python.exe tests\preview_check.py` to verify the file offline.
+
 ## Start locally (Windows)
 
 Requires Python 3.11 or newer. From this folder:
