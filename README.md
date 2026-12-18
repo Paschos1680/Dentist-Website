@@ -36,7 +36,7 @@ cp .env.example .env
 
 ## Pages and behavior
 
-- `/`: introduction, care philosophy, dentist profile, FAQ and appointment links.
+- `/`: introduction, dentist profile link, first-visit information, FAQ and appointment links.
 - `/dentist/`: biography and qualifications from the original site.
 - `/practice/`: actual clinic photograph and access information.
 - `/contact/`: phone, mobile, email, maps and an optional callback request form.
@@ -107,7 +107,7 @@ serve.py                Production Waitress entry point
 templates/              Shared layout and individual Greek pages
 static/style.css        Responsive design
 static/app.js           Mobile navigation and form feedback
-static/images/          Actual practice images from odo.gr
+static/images/          Original practice photos and decorative hero image
 static/fonts/           Local font subsets and their licenses
 tests/                  Server and browser checks
 .env.example            Configuration template

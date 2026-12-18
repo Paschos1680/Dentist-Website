@@ -20,5 +20,5 @@ document.querySelector('form')?.addEventListener('submit', event => {
 });
 window.addEventListener('pageshow', () => {
   const button = document.querySelector('.submit-button');
-  if (button) { button.disabled = false; button.textContent = 'Αποστολή αιτήματος ↗'; }
+  if (button) { button.disabled = false; button.textContent = 'Αποστολή αιτήματος'; }
 });

@@ -31,6 +31,11 @@ def main():
             page.wait_for_function('(path) => document.querySelector(`[data-preview-page="${path}"]`).hidden === false', arg=path)
             assert page.locator('h1:visible').count() == 1
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('.trust-grid a[href="#/practice/#access"]').click()
+        page.locator('#access').wait_for(state='visible')
+        assert page.locator('#access a[href*="google.com/maps"]').is_visible()
+        page.locator('footer a[href="#/#faq"]').click()
+        page.locator('#faq').wait_for(state='visible')
         page.locator('summary').first.click()
         assert page.locator('details').first.get_attribute('open') is not None
         page.locator('.hero .button').click()

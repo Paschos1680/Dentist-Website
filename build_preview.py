@@ -59,9 +59,9 @@ function showPreviewPage(initial = false) {
   if (target) target.scrollIntoView();
   else if (!initial) window.scrollTo(0, 0);
   if (!initial && requested?.startsWith('/')) {
-    const heading = active.querySelector('h1');
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus({preventScroll: true});
+    const destination = target || active.querySelector('h1');
+    destination?.setAttribute('tabindex', '-1');
+    destination?.focus({preventScroll: true});
   }
 }
 window.addEventListener('hashchange', () => showPreviewPage());
@@ -75,6 +75,7 @@ showPreviewPage(true);
     licenses = '\n\n'.join((ROOT / 'static/fonts' / name).read_text(encoding='utf-8') for name in ('manrope-OFL.txt', 'notosans-OFL.txt'))
     shell = shell.replace('</head>', '<!-- Embedded font licenses:\n' + licenses.replace('--', '—') + '\n--></head>')
     output = ROOT / 'preview.html'
+    shell = re.sub(r'[ \t]+$', '', shell, flags=re.MULTILINE)
     output.write_text(shell, encoding='utf-8')
     print(f'Created {output.name}: {output.stat().st_size:,} bytes; {len(PAGES)} pages, all assets embedded.')
     return output

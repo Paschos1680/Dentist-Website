@@ -1,13 +1,58 @@
-{% extends 'base.html' %}{% block content %}
-<section class="page-intro container"><p class="eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ & ΡΑΝΤΕΒΟΥ</p><h1>Η φροντίδα ξεκινά<br><em>με μια συζήτηση.</em></h1><p class="intro">Επικοινωνήστε μαζί μας για πληροφορίες<br>ή για να προγραμματίσουμε την επίσκεψή σας.</p></section>
-<section class="container contact-grid"><div class="contact-details"><h2>Θα χαρούμε<br><em>να σας ακούσουμε.</em></h2><div class="contact-item"><span>01 / ΤΗΛΕΦΩΝΟ ΙΑΤΡΕΙΟΥ</span><a href="tel:{{ practice.tel }}">{{ practice.phone }} ↗</a></div><div class="contact-item"><span>02 / ΚΙΝΗΤΟ</span><a href="tel:+306945550468">{{ practice.mobile }} ↗</a></div><div class="contact-item"><span>03 / EMAIL</span><a href="mailto:{{ practice.email }}">{{ practice.email }} ↗</a></div><div class="contact-item"><span>04 / ΔΙΕΥΘΥΝΣΗ</span><p>{{ practice.address }}</p><a class="text-link" href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες πρόσβασης ↗</a></div><p class="muted">Για το ωράριο και τη διαθεσιμότητα ραντεβού,<br>επικοινωνήστε τηλεφωνικά με το ιατρείο.</p></div>
-<div class="appointment-panel" id="appointment"><p class="eyebrow">ΑΣ ΟΡΓΑΝΩΣΟΥΜΕ ΤΗΝ ΕΠΙΣΚΕΨΗ ΣΑΣ</p><h2>Ζητήστε <em>να σας καλέσουμε.</em></h2>
-{% if mail_ready %}<p>Αφήστε το όνομα και το τηλέφωνό σας. Το ραντεβού επιβεβαιώνεται μόνο μετά από επικοινωνία με το ιατρείο.</p>
+{% extends 'base.html' %}
+{% from 'icons.html' import icon %}
+{% block content %}
+<section class="page-intro container">
+  <p class="eyebrow">ΝΕΟΣ ΚΟΣΜΟΣ, ΑΘΗΝΑ</p>
+  <h1>Επικοινωνία <em>&amp; ραντεβού</em></h1>
+</section>
+<section class="container contact-grid">
+<div class="contact-details">
+  <h2>Στοιχεία ιατρείου</h2>
+  <div class="contact-item">
+    <span>ΤΗΛΕΦΩΝΟ ΙΑΤΡΕΙΟΥ</span>
+    <a href="tel:{{ practice.tel }}">{{ practice.phone }} {{ icon('up-right') }}</a>
+  </div>
+  <div class="contact-item">
+    <span>ΚΙΝΗΤΟ</span>
+    <a href="tel:+306945550468">{{ practice.mobile }} {{ icon('up-right') }}</a>
+  </div>
+  <div class="contact-item">
+    <span>EMAIL</span>
+    <a href="mailto:{{ practice.email }}">{{ practice.email }} {{ icon('up-right') }}</a>
+  </div>
+  <div class="contact-item">
+    <span>ΔΙΕΥΘΥΝΣΗ</span>
+    <p>{{ practice.address }}<br>Μετρό Άγιος Ιωάννης</p>
+    <a class="text-link" href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες πρόσβασης {{ icon('up-right') }}</a>
+  </div>
+  <p>Για το ωράριο και τη διαθεσιμότητα ραντεβού, επικοινωνήστε τηλεφωνικά με το ιατρείο.</p>
+</div>
+<div class="appointment-panel" id="appointment">
+<p class="eyebrow">ΡΑΝΤΕΒΟΥ</p>
+{% if mail_ready %}
+<h2>Ζητήστε <em>να σας καλέσουμε</em></h2>
+<p>Αφήστε το όνομα και το τηλέφωνό σας. Το ραντεβού επιβεβαιώνεται μόνο μετά από επικοινωνία με το ιατρείο.</p>
 {% if errors %}<div class="notice error" role="alert"><strong>Το αίτημα δεν στάλθηκε.</strong><ul>{% for key, message in errors.items() %}<li>{{ message }}</li>{% endfor %}</ul></div>{% endif %}
-<form method="post" action="{{ url_for('contact') }}#appointment"><input type="hidden" name="csrf" value="{{ session.csrf }}"><div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<label for="name">Ονοματεπώνυμο <span>*</span></label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80" value="{{ values.get('name','') }}" {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}>{% if errors.name %}<small class="field-error" id="name-error">{{ errors.name }}</small>{% endif %}
-<label for="phone">Τηλέφωνο <span>*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" value="{{ values.get('phone','') }}" {% if errors.phone %}aria-invalid="true" aria-describedby="phone-error"{% endif %}>{% if errors.phone %}<small class="field-error" id="phone-error">{{ errors.phone }}</small>{% endif %}
-<label for="period">Πότε προτιμάτε να επικοινωνήσουμε;</label><select id="period" name="period">{% for period in ['Χωρίς προτίμηση','Πρωί','Απόγευμα'] %}<option {% if values.get('period') == period %}selected{% endif %}>{{ period }}</option>{% endfor %}</select><small class="muted">Η προτίμηση δεν δεσμεύει ώρα ραντεβού.</small>
-<label class="checkbox" for="consent"><input id="consent" type="checkbox" name="consent" value="yes" required {% if errors.consent %}aria-invalid="true" aria-describedby="consent-error"{% endif %}><span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για την επικοινωνία σχετικά με το αίτημά μου. <a href="{{ url_for('privacy') }}">Πληροφορίες για τα προσωπικά δεδομένα</a>.</span></label>{% if errors.consent %}<small class="field-error" id="consent-error">{{ errors.consent }}</small>{% endif %}
-<button class="button submit-button" type="submit">Αποστολή αιτήματος <span>↗</span></button><p class="form-note">Μην καταχωρείτε ιατρικές πληροφορίες. Για άμεση επικοινωνία, καλέστε το ιατρείο.</p></form>
-{% else %}<p>Για να προγραμματίσουμε την επίσκεψή σας, καλέστε το ιατρείο ή στείλτε μας email.</p><a class="button" href="tel:{{ practice.tel }}">Καλέστε {{ practice.phone }} ↗</a><a class="email-option text-link" href="mailto:{{ practice.email }}">Στείλτε email ↗</a><p class="form-note">Το ραντεβού επιβεβαιώνεται μετά από επικοινωνία με το ιατρείο.</p>{% endif %}</div></section>{% endblock %}
+<form method="post" action="{{ url_for('contact') }}#appointment">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><div class="honeypot" aria-hidden="true">
+<label>Website
+<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label for="name">Ονοματεπώνυμο <span>*</span></label>
+<input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80" value="{{ values.get('name','') }}" {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}>{% if errors.name %}<small class="field-error" id="name-error">{{ errors.name }}</small>{% endif %}
+<label for="phone">Τηλέφωνο <span>*</span></label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" value="{{ values.get('phone','') }}" {% if errors.phone %}aria-invalid="true" aria-describedby="phone-error"{% endif %}>{% if errors.phone %}<small class="field-error" id="phone-error">{{ errors.phone }}</small>{% endif %}
+<label for="period">Πότε προτιμάτε να επικοινωνήσουμε;</label>
+<select id="period" name="period">{% for period in ['Χωρίς προτίμηση','Πρωί','Απόγευμα'] %}<option {% if values.get('period') == period %}selected{% endif %}>{{ period }}</option>{% endfor %}</select><small class="muted">Η προτίμηση δεν δεσμεύει ώρα ραντεβού.</small>
+<label class="checkbox" for="consent">
+<input id="consent" type="checkbox" name="consent" value="yes" required {% if errors.consent %}aria-invalid="true" aria-describedby="consent-error"{% endif %}><span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για την επικοινωνία σχετικά με το αίτημά μου. <a href="{{ url_for('privacy') }}">Πληροφορίες για τα προσωπικά δεδομένα</a>.</span></label>{% if errors.consent %}<small class="field-error" id="consent-error">{{ errors.consent }}</small>{% endif %}
+<button class="button submit-button" type="submit">Αποστολή αιτήματος</button>
+<p class="form-note">Μην καταχωρείτε ιατρικές πληροφορίες. Για άμεση επικοινωνία, καλέστε το ιατρείο.</p>
+</form>
+{% else %}
+<h2>Προγραμματίστε <em>την επίσκεψή σας</em></h2>
+<p>Καλέστε το ιατρείο ή στείλτε μας email για να βρούμε μαζί την ημέρα και την ώρα που σας εξυπηρετεί.</p>
+<a class="button" href="tel:{{ practice.tel }}">Καλέστε {{ practice.phone }} {{ icon('up-right') }}</a>
+<a class="email-option text-link" href="mailto:{{ practice.email }}">Στείλτε email {{ icon('up-right') }}</a>
+<p class="form-note">Το ραντεβού επιβεβαιώνεται μετά από επικοινωνία με το ιατρείο.</p>{% endif %}</div>
+</section>
+{% endblock %}

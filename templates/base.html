@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} | Κωνσταντίνος Πάσχος · odo.gr</title>
   <meta name="description" content="{{ description|default('Οδοντιατρείο Κωνσταντίνου Πάσχου στον Νέο Κόσμο, Αθήνα.') }}">
-  <meta name="theme-color" content="#193f36">
+  <meta name="theme-color" content="#093a3e">
   <link rel="canonical" href="{{ site_url }}{{ request.path }}">
   <meta property="og:type" content="website"><meta property="og:locale" content="el_GR">
   <meta property="og:title" content="{{ title }} | Κωνσταντίνος Πάσχος">
@@ -17,15 +17,55 @@
 </head>
 <body>
 <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
-<div class="topbar"><div class="container"><span>Γ. Καφαντάρη 10, Αθήνα <span class="top-extra"> · Μετρό Άγιος Ιωάννης</span></span><a href="tel:{{ practice.tel }}">Τηλ. {{ practice.phone }} ↗</a></div></div>
-<header class="header"><div class="container header-inner">
-  <a class="logo" href="/" aria-label="odo.gr — Αρχική"><span class="logo-word">odo<span>·</span></span><span class="logo-caption">ΚΩΝΣΤΑΝΤΙΝΟΣ ΠΑΣΧΟΣ<small>ΧΕΙΡΟΥΡΓΟΣ ΟΔΟΝΤΙΑΤΡΟΣ</small></span></a>
-  <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Μενού <span aria-hidden="true">☰</span></button>
-  <nav id="navigation" aria-label="Κύρια πλοήγηση">
-    {% for endpoint, label in [('home','Αρχική'), ('dentist','Ο οδοντίατρος'), ('clinic','Το ιατρείο'), ('contact','Επικοινωνία')] %}<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
-    <a class="button small" href="{{ url_for('contact') }}#appointment">Κλείστε ραντεβού <span aria-hidden="true">↗</span></a>
-  </nav>
-</div></header>
+{% from 'icons.html' import icon %}
+{% macro logo() %}
+  <a class="logo" href="{{ url_for('home') }}" aria-label="Κωνσταντίνος Πάσχος — Αρχική">
+    <img src="{{ url_for('static', filename='favicon.svg') }}" width="48" height="48" alt="">
+    <span>{{ practice.name }}<small>ΧΕΙΡΟΥΡΓΟΣ ΟΔΟΝΤΙΑΤΡΟΣ</small></span>
+  </a>
+{% endmacro %}
+<header class="header">
+  <div class="container header-inner">
+    {{ logo() }}
+    <a class="mobile-phone" href="tel:{{ practice.tel }}" aria-label="Καλέστε στο {{ practice.phone }}">{{ icon('phone') }}</a>
+    <button class="menu-toggle" aria-label="Μενού" aria-controls="navigation" aria-expanded="false" hidden>
+      <span></span><span></span>
+    </button>
+    <nav id="navigation" aria-label="Κύρια πλοήγηση">
+      {% for endpoint, label in [('home','Αρχική'), ('dentist','Ο οδοντίατρος'), ('clinic','Το ιατρείο'), ('contact','Επικοινωνία')] %}
+        <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      <a class="button" href="{{ url_for('contact') }}#appointment">{{ icon('calendar') }} Κλείστε ραντεβού</a>
+    </nav>
+  </div>
+</header>
 <main id="main">{% block content %}{% endblock %}</main>
-<footer><div class="container footer-grid"><div><a class="footer-logo" href="/">odo<span>·</span></a><p>Η στοματική σας υγεία.<br>Μια σχέση εμπιστοσύνης.</p></div><div><h2>Κωνσταντίνος Πάσχος</h2><p>Χειρουργός Οδοντίατρος<br>MSc Βιολογίας Στόματος<br>Διδάκτωρ Πανεπιστημίου Αθηνών</p></div><div><h2>Θα μας βρείτε</h2><p>{{ practice.address }}<br>Νέος Κόσμος · Άγιος Ιωάννης</p><a href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες πρόσβασης ↗</a></div><div><h2>Ας επικοινωνήσουμε</h2><a href="tel:{{ practice.tel }}">{{ practice.phone }}</a><br><a href="mailto:{{ practice.email }}">{{ practice.email }}</a><p>Επισκέψεις κατόπιν συνεννόησης.</p></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> odo.gr · Κωνσταντίνος Πάσχος</span><a href="{{ url_for('privacy') }}">Προσωπικά δεδομένα</a><a href="#">Επιστροφή στην κορυφή ↑</a></div></footer>
-</body></html>
+<footer>
+  <div class="container footer-grid">
+    <div>{{ logo() }}<p>MSc Βιολογίας Στόματος<br>Διδάκτωρ Πανεπιστημίου Αθηνών</p></div>
+    <div>
+      <h2>Το ιατρείο</h2>
+      <a href="{{ url_for('dentist') }}">Ο οδοντίατρος</a><br>
+      <a href="{{ url_for('clinic') }}">Ο χώρος</a><br>
+      <a href="{{ url_for('home') }}#faq">Συχνές ερωτήσεις</a>
+    </div>
+    <div>
+      <h2>Πρόσβαση</h2>
+      <p>{{ practice.address }}<br>Μετρό Άγιος Ιωάννης</p>
+      <a href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες πρόσβασης {{ icon('up-right') }}</a>
+    </div>
+    <div>
+      <h2>Επικοινωνία</h2>
+      <a href="tel:{{ practice.tel }}">{{ practice.phone }}</a><br>
+      <a href="mailto:{{ practice.email }}">{{ practice.email }}</a><br>
+      <a href="{{ url_for('contact') }}#appointment">Κλείστε ραντεβού →</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> odo.gr · Κωνσταντίνος Πάσχος</span>
+    <a href="{{ url_for('privacy') }}">Προσωπικά δεδομένα</a>
+    <a href="#">Επιστροφή στην κορυφή ↑</a>
+  </div>
+</footer>
+</body>
+</html>

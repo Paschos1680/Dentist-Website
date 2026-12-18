@@ -74,6 +74,10 @@ def main():
                     page.evaluate('document.fonts.ready')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, path)
                 page.goto(base)
+                assert page.locator('.mobile-phone[href="tel:+302109014001"]').is_visible()
+                assert page.locator('.doctor-link').evaluate(
+                    '(card) => card.scrollWidth <= card.clientWidth'
+                ), width
                 menu = page.locator('.menu-toggle')
                 assert not page.locator('#navigation').is_visible()
                 menu.click()

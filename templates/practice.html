@@ -1,5 +1,38 @@
-{% extends 'base.html' %}{% block content %}
-<section class="page-intro container"><p class="eyebrow">ΤΟ ΟΔΟΝΤΙΑΤΡΕΙΟ</p><h1>Ένας χώρος για<br><em>να νιώθετε οικεία.</em></h1><p class="intro">Στον Νέο Κόσμο, κοντά στο Μετρό Άγιος Ιωάννης.<br>Με προσωπική φροντίδα σε κάθε επίσκεψη.</p></section>
-<section class="container practice-feature"><img src="{{ url_for('static', filename='images/practice.jpg') }}" alt="Η οδοντιατρική έδρα και ο εξοπλισμός στο ιατρείο του Κωνσταντίνου Πάσχου" width="540" height="272"><div><p class="eyebrow">Ο ΔΙΚΟΣ ΜΑΣ ΧΩΡΟΣ</p><h2>Προσοχή<br><em>στη λεπτομέρεια.</em></h2><p>Το οδοντιατρείο διαθέτει χώρο θεραπείας με οδοντιατρική μονάδα και διαγνωστικό εξοπλισμό, καθώς και ξεχωριστό χώρο αναμονής.</p><p>Η διαμόρφωση του χώρου υποστηρίζει την καθημερινή οδοντιατρική φροντίδα και την επικοινωνία με τον ασθενή.</p></div></section>
-<section class="section container"><div class="section-heading"><div><p class="eyebrow">Η ΕΠΙΣΚΕΨΗ ΣΑΣ</p><h2>Απλά, <em>βήμα βήμα.</em></h2></div></div><div class="care-grid"><article class="care-card"><span class="card-number">01 /</span><h3>Επικοινωνούμε</h3><p>Καλέστε για να ορίσουμε την ημέρα και την ώρα της επίσκεψής σας.</p></article><article class="care-card"><span class="card-number">02 /</span><h3>Σας ακούμε</h3><p>Συζητάμε όσα σας απασχολούν και αξιολογούμε τη στοματική σας υγεία.</p></article><article class="care-card"><span class="card-number">03 /</span><h3>Σχεδιάζουμε μαζί</h3><p>Σας εξηγούμε τα επόμενα βήματα και τις επιλογές που ανταποκρίνονται στις ανάγκες σας.</p></article></div></section>
-<section class="container location-banner"><div><p class="eyebrow">ΠΡΟΣΒΑΣΗ</p><h2>Κοντά σας.<br><em>Κοντά στο μετρό.</em></h2><p>{{ practice.address }}<br>Περιοχή Αγίου Ιωάννη, κοντά στη Λεωφόρο Βουλιαγμένης.</p><a class="button" href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες στο Google Maps ↗</a></div><div class="location-tile"><span class="metro">M</span><h3>Άγιος Ιωάννης</h3><p>Κοντινός σταθμός μετρό</p><div class="route-line"></div><span class="location-dot"></span><h3>Γ. Καφαντάρη 10</h3><p>Οδοντιατρείο Κωνσταντίνου Πάσχου</p><small>Σχηματική απεικόνιση · όχι χάρτης διαδρομής</small></div></section>{% include 'cta.html' %}{% endblock %}
+{% extends 'base.html' %}
+{% from 'icons.html' import icon %}
+
+{% block content %}
+<section class="page-intro container">
+  <p class="eyebrow">ΤΟ ΟΔΟΝΤΙΑΤΡΕΙΟ</p>
+  <h1>Το ιατρείο <em>στον Νέο Κόσμο</em></h1>
+</section>
+<section class="container practice-feature">
+  <img src="{{ url_for('static', filename='images/practice.jpg') }}" alt="Η οδοντιατρική έδρα και ο εξοπλισμός στο ιατρείο του Κωνσταντίνου Πάσχου" width="540" height="272">
+  <div>
+    <p class="eyebrow">Ο ΧΩΡΟΣ</p>
+    <h2>Στη Γ. Καφαντάρη 10</h2>
+    <p>Στο ιατρείο του Κωνσταντίνου Πάσχου θα βρείτε ξεχωριστό χώρο αναμονής και αίθουσα θεραπείας με οδοντιατρική μονάδα και διαγνωστικό εξοπλισμό.</p>
+    <a class="text-link" href="#access">Πώς θα έρθετε ↓</a>
+  </div>
+</section>
+<section class="section container">
+  <p class="eyebrow">Η ΕΠΙΣΚΕΨΗ ΣΑΣ</p>
+  <h2>Από το ραντεβού <em>στη θεραπεία</em></h2>
+  <ol class="steps">
+    <li><h3>Επικοινωνία</h3><p>Καλέστε στο <a href="tel:{{ practice.tel }}">{{ practice.phone }}</a> για να ορίσουμε την ημέρα και την ώρα της επίσκεψής σας.</p></li>
+    <li><h3>Εξέταση</h3><p>Συζητάμε όσα σας απασχολούν και εξετάζουμε τη στοματική σας υγεία.</p></li>
+    <li><h3>Πλάνο φροντίδας</h3><p>Εξηγούμε τις επιλογές σας και αποφασίζουμε μαζί πώς θα προχωρήσουμε.</p></li>
+  </ol>
+</section>
+<section class="location-banner" id="access">
+  <div class="container">
+    <div>
+      <p class="eyebrow">ΠΡΟΣΒΑΣΗ</p>
+      <h2>Μετρό <em>Άγιος Ιωάννης</em></h2>
+      <p>{{ practice.address }}<br>Κοντά στη Λεωφόρο Βουλιαγμένης.</p>
+    </div>
+    <a class="button" href="{{ practice.maps }}" target="_blank" rel="noopener noreferrer">Οδηγίες στο Google Maps {{ icon('up-right') }}</a>
+  </div>
+</section>
+{% include 'cta.html' %}
+{% endblock %}
